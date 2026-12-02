@@ -52,11 +52,11 @@ select{background:#284040;color:var(--ink);border:1px solid #58776a;border-radiu
 .formfield{display:grid;gap:6px}.formfield label{font-size:12px;font-weight:800;color:#c1d5c8}
 .formfield select{width:100%}
 .boardwrap{background:#2d4843;border:1px solid #5b7b6d;padding:9px;border-radius:13px}
-.board{aspect-ratio:1/1;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));border:4px solid #49645b;border-radius:8px;overflow:hidden;position:relative;isolation:isolate}
-.square{aspect-ratio:1;position:relative;padding:0;min-width:0;border:0;display:grid;place-items:center}
+.board{aspect-ratio:1/1;width:100%;display:grid;grid-template-columns:repeat(8,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));container-type:inline-size;border:4px solid #49645b;border-radius:8px;overflow:hidden;position:relative;isolation:isolate}
+.square{position:relative;padding:0;min-width:0;min-height:0;width:100%;height:100%;border:0;display:grid;place-items:center;grid-template: minmax(0,1fr) / minmax(0,1fr)}
 .square.light{background:#e1e8d9;color:#49695b}.square.dark{background:#7f9a95;color:#ecf3e7}
 .square.selected{box-shadow:inset 0 0 0 5px #caed96}.square.last{box-shadow:inset 0 0 0 5px #f7d588}
-.piece{font:clamp(24px,3.8vw,55px)/1 "Segoe UI Symbol","DejaVu Sans",serif}
+.piece{font:clamp(24px,3.8vw,55px)/1 "Segoe UI Symbol","DejaVu Sans",serif;font-size:10.5cqw;pointer-events:none}
 .piece.white{color:#fffef5;text-shadow:0 2px 3px #24443e,-1px -1px 2px #24443e}
 .piece.black{color:#13272b;text-shadow:0 1px 1px #fff9e6}
 .coord{position:absolute;top:2px;left:3px;font-size:10px;font-weight:850;opacity:.7}
@@ -79,7 +79,7 @@ select{background:#284040;color:var(--ink);border:1px solid #58776a;border-radiu
 @media(max-width:680px){
  header{height:60px;padding:0 12px}.header-label{display:none}.header-actions a{font-size:11px;padding:8px}
  main{padding:14px 10px 65px}.hero{padding:20px 16px}.hero:after{font-size:150px}
- .panel{padding:14px}.boardwrap{padding:5px}.board{border-width:3px}.piece{font-size:clamp(27px,10vw,48px)}
+ .panel{padding:14px}.boardwrap{padding:5px}.board{border-width:3px}
  .formgrid{grid-template-columns:1fr;gap:9px}.formfield{grid-template-columns:100px 1fr;align-items:center}
  .gridstats{gap:6px}.stat{padding:10px}.stat strong{font-size:21px}.stat span{font-size:10px}
  .evidence{gap:6px}.evidence div{padding:9px}.evidence b{font-size:17px}.evidence small{font-size:10px}
@@ -138,7 +138,7 @@ body.match-running{overflow:hidden}
  padding:10px 18px 18px;overflow:auto;min-width:0;min-height:0;background:#122124;
 }
 #match-board-zone>.boardwrap{
- width:min(100%,calc(100dvh - 320px),700px);max-width:700px;
+ width:min(100%,max(220px,calc(100dvh - 265px)),700px);max-width:700px;
  flex-shrink:0;margin:0!important;
 }
 #match-board-zone>.boardwrap>.board{width:100%}
@@ -149,7 +149,7 @@ body.match-running{overflow:hidden}
 #match-board-zone .movehistory{max-height:65px;min-height:32px;overflow-y:auto}
 #match-board-zone .btn{padding:6px 12px;min-height:34px;font-size:12px}
 #match-board-zone #match-rival{display:none!important}
-#match-board-zone .piece{font-size:clamp(22px,4vw,57px)}
+#match-board-zone .piece{font-size:10.5cqw}
 #match-conversation{
  grid-column:2;grid-row:2;display:flex;flex-direction:column;min-height:0;min-width:0;
  background:linear-gradient(165deg,#233b39,#17272d);
@@ -197,10 +197,10 @@ body.match-running{overflow:hidden}
 #match-eval-text{margin-top:4px;color:#e1eadc}
 #match-resume{margin:10px 0 0 10px}
 @media(max-width:820px){
- #game-board-panel.match-room{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr)}
+ #game-board-panel.match-room{grid-template-columns:minmax(0,1fr);grid-template-rows:60px minmax(0,1fr) minmax(180px,37%)}
  #match-board-zone{grid-column:1;grid-row:2;padding:6px 10px 13px}
- #match-board-zone>.boardwrap{width:min(100%,calc(100dvh - 315px),550px)}
- #match-conversation{grid-column:1;grid-row:2;position:absolute;right:0;bottom:0;left:0;height:37%;min-height:180px;
+ #match-board-zone>.boardwrap{width:min(100%,max(200px,calc(63dvh - 90px)),550px)}
+ #match-conversation{grid-column:1;grid-row:3;position:relative;min-height:0;
  border-left:0;border-top:2px solid #749f8a;padding:9px 12px;gap:4px;z-index:4}
  .match-rival-head{min-height:44px;padding-bottom:5px}.match-rival-head img{width:45px;height:45px}
  .match-rival-head h2{font-size:15px}.match-rival-head p{display:none}
